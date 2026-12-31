@@ -40,6 +40,8 @@ X-Ray comes with a server, so there's nothing to set up. That one is only for Re
 
 You can also run one yourself: [xraydb](https://github.com/xraydb/xraydb). Then type its address into Settings > Add-ons > X-Ray > Your Own X-Ray Server, such as `https://xray.example.com`. If your server has a key, it goes behind that: `https://xray.example.com/api/your-key`. From then on only your server is asked, and nothing goes to ours.
 
+The address has to work from the internet. One that only works at home, such as `http://192.168.1.20:8791`, doesn't work here.
+
 ## Where it all comes from
 
 Cast and photos: TMDB, [TVmaze](https://www.tvmaze.com), Wikidata and Wikimedia Commons. Anime characters: [AniList](https://anilist.co). Life stories: Wikipedia.
