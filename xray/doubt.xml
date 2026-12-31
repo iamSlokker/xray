@@ -1,0 +1,104 @@
+<window name="doubt">
+  <defaultcontrol>50</defaultcontrol>
+  <background>
+    <!-- The paused scene stays a little visible behind it. -->
+    <control type="image"><color>E0070707</color></control>
+  </background>
+  <controls>
+    <control type="label">
+      <left>110</left><top>120</top><width>1700</width><height>64</height>
+      <aligny>center</aligny>
+      <font>top</font>
+      <textcolor>FFFFFFFF</textcolor>
+      <label>$INFO[Addon.Info(who)]</label>
+    </control>
+    <control type="label">
+      <left>110</left><top>184</top><width>1700</width><height>44</height>
+      <aligny>center</aligny>
+      <font>text</font>
+      <textcolor>FFB9B9C4</textcolor>
+      <label>$INFO[Addon.Info(unsure)]</label>
+    </control>
+    <!-- The face from the scene, as big as the photos next to it: people compare faces, they don't know every name. Behind it the one from the row, in case
+         this one doesn't come. -->
+    <control type="image">
+      <left>110</left><top>290</top><width>470</width><height>470</height>
+      <radius>36</radius>
+      <color>FF1C1D22</color>
+      <texture>$INFO[Addon.Info(faded)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>200</fadetime>
+    </control>
+    <control type="image">
+      <left>110</left><top>290</top><width>470</width><height>470</height>
+      <radius>36</radius>
+      <texture>$INFO[Addon.Info(face)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>200</fadetime>
+    </control>
+    <control type="label">
+      <left>110</left><top>782</top><width>470</width><height>44</height>
+      <align>center</align><aligny>center</aligny>
+      <font>card26</font>
+      <textcolor>FFE4E4EA</textcolor>
+      <label>$INFO[Addon.Info(inscene)]</label>
+    </control>
+    <control type="image">
+      <left>629</left><top>310</top><width>2</width><height>430</height>
+      <color>33FFFFFF</color>
+    </control>
+    <control type="list" id="50">
+      <left>680</left><top>284</top><width>1240</width><height>640</height>
+      <content>Addon(options)</content>
+      <padding start="0" end="60"/>
+      <itemgap>26</itemgap>
+      <scrolltime>200</scrolltime>
+      <itemlayout width="366" height="640">
+        <control type="image">
+          <left>6</left><top>6</top><width>354</width><height>470</height>
+          <radius>36</radius>
+          <color>FF26272F</color>
+          <texture>$INFO[ListItem.Art(thumb)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <control type="icon">
+          <left>123</left><top>181</top><width>120</width><height>120</height>
+          <icon size="120">user</icon>
+          <color>FF8A8B93</color>
+          <visible>String.IsEmpty(ListItem.Art(thumb)) + !ListItem.IsFavorite</visible>
+        </control>
+        <control type="icon">
+          <left>133</left><top>191</top><width>100</width><height>100</height>
+          <icon size="100">close</icon>
+          <color>FFFFFFFF</color>
+          <visible>ListItem.IsFavorite</visible>
+        </control>
+        <control type="image">
+          <left>0</left><top>0</top><width>366</width><height>482</height>
+          <radius>42</radius>
+          <border size="5">FFFFFFFF</border>
+          <visible>ListItem.HasFocus</visible>
+        </control>
+        <control type="grouplist">
+          <left>6</left><top>500</top><width>354</width><height>136</height>
+          <orientation>vertical</orientation><itemgap>4</itemgap>
+          <control type="textbox">
+            <align>center</align>
+            <font>card26</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <maxlines>2</maxlines>
+            <label>$INFO[ListItem.Title]</label>
+          </control>
+          <control type="textbox">
+            <align>center</align>
+            <font>card22</font>
+            <textcolor>FFB9B9C4</textcolor>
+            <maxlines>2</maxlines>
+            <label>$INFO[ListItem.Label2]</label>
+          </control>
+        </control>
+      </itemlayout>
+    </control>
+  </controls>
+</window>

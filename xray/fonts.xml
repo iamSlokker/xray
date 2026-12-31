@@ -1,0 +1,17 @@
+<fonts>
+  <font name="top" size="44" weight="bold"/>
+  <font name="head" size="32" weight="bold"/>
+  <font name="role" size="24" weight="regular"/>
+  <font name="text" size="24" weight="regular"/>
+  <font name="card42" size="42" weight="bold"/>
+  <font name="card34" size="34" weight="bold"/>
+  <font name="card30" size="30" weight="bold"/>
+  <font name="card27" size="27" weight="regular"/>
+  <font name="card26" size="26" weight="bold"/>
+  <font name="card21" size="21" weight="bold"/>
+  <font name="card22" size="22" weight="regular"/>
+  <font name="card20" size="20" weight="regular"/>
+  <font name="story" size="30" weight="regular"/>
+  <font name="card19" size="19" weight="bold"/>
+  <font name="fine" size="18" weight="regular"/>
+</fonts>

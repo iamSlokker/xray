@@ -1,0 +1,38 @@
+<addon id="xray" name="X-Ray" version="1.4" author="SLOKKER" api="1">
+  <summary>See which actors are on screen: press X-Ray in the player, and an actor for more. Small pictures go to the X-Ray server, which doesn't keep them. True stories also show the real people, from Wikidata.</summary>
+  <summary lang="de">Zeigt, welche Schauspieler zu sehen sind: im Player X-Ray drücken, für mehr auf eine Person. Kleine Bilder gehen an den X-Ray-Server, der sie nicht behält. Bei wahren Geschichten zeigt es auch die echten Personen, aus Wikidata.</summary>
+  <summary lang="es">Muestra qué actores están en pantalla: pulsa X-Ray en el reproductor, y un actor para saber más. Las imágenes pequeñas van al servidor X-Ray, que no las guarda. En historias reales también muestra a las personas de verdad, de Wikidata.</summary>
+  <summary lang="fr">Montre quels acteurs sont à l’écran : appuyez sur X-Ray dans le lecteur, puis sur un acteur pour en savoir plus. Les petites images vont au serveur X-Ray, qui ne les garde pas. Pour les histoires vraies, il montre aussi les personnes réelles, d’après Wikidata.</summary>
+  <summary lang="it">Mostra quali attori sono sullo schermo: premi X-Ray nel player, e un attore per saperne di più. Le piccole immagini vanno al server X-Ray, che non le conserva. Nelle storie vere mostra anche le persone reali, da Wikidata.</summary>
+  <summary lang="pt">Mostra que atores estão na cena: use X-Ray no player e escolha um ator para saber mais. As imagens pequenas vão para o servidor X-Ray, que não as guarda. Em histórias verídicas mostra também as pessoas reais, da Wikidata.</summary>
+  <summary lang="hi">देखें कि स्क्रीन पर कौन-से कलाकार हैं: प्लेयर में X-Ray दबाएँ, और ज़्यादा जानने के लिए कलाकार को चुनें। छोटी तस्वीरें X-Ray सर्वर पर जाती हैं, जो उन्हें नहीं रखता। सच्ची कहानियों में असली लोग भी दिखते हैं, Wikidata से।</summary>
+  <page title="X-Ray"/>
+  <player id="xray" label="X-Ray" icon="user"/>
+  <setting id="early" type="bool" default="false" label="Get Ready Early" description="Tells the server what you play, so X-Ray answers at once. Off: only when you press X-Ray."
+    label.de="Früh vorbereiten" description.de="Sagt dem Server, was du abspielst, damit X-Ray sofort antwortet. Aus: erst, wenn du X-Ray drückst."
+    label.es="Preparar antes" description.es="Dice al servidor qué reproduces, para que X-Ray responda enseguida. Desactivado: solo cuando pulsas X-Ray."
+    label.fr="Préparer à l’avance" description.fr="Dit au serveur ce que vous regardez, pour que X-Ray réponde tout de suite. Désactivé : seulement quand vous appuyez sur X-Ray."
+    label.it="Prepara in anticipo" description.it="Dice al server cosa guardi, così X-Ray risponde subito. Disattivato: solo quando premi X-Ray."
+    label.pt="Preparar logo" description.pt="Informa o servidor do título, para o X-Ray responder logo. Desligado: só ao usar X-Ray."
+    label.hi="पहले से तैयार रखें" description.hi="सर्वर को बताता है कि आप क्या चला रहे हैं, ताकि X-Ray तुरंत जवाब दे। बंद: सिर्फ़ X-Ray दबाने पर।"/>
+  <setting id="address" type="url" default="" label="Your Own X-Ray Server" description="Only if you run one: its address, such as https://xray.example.com. Then nothing is sent to ours."
+    label.de="Eigener X-Ray-Server" description.de="Nur wenn du einen betreibst: seine Adresse, zum Beispiel https://xray.example.com. Dann geht nichts an unseren."
+    label.es="Tu propio servidor X-Ray" description.es="Solo si tienes uno: su dirección, por ejemplo https://xray.example.com. Así no se envía nada al nuestro."
+    label.fr="Votre propre serveur X-Ray" description.fr="Seulement si vous en avez un : son adresse, par exemple https://xray.example.com. Rien n’est alors envoyé au nôtre."
+    label.it="Un tuo server X-Ray" description.it="Solo se ne hai uno: il suo indirizzo, per esempio https://xray.example.com. Così al nostro non arriva nulla."
+    label.pt="O seu próprio servidor X-Ray" description.pt="Só se tiver um: o endereço, por exemplo https://xray.example.com. Nesse caso, nada vai para o nosso."
+    label.hi="आपका अपना X-Ray सर्वर" description.hi="सिर्फ़ तब, जब आपका अपना हो: उसका पता, जैसे https://xray.example.com। तब हमारे सर्वर को कुछ नहीं भेजा जाता।"/>
+  <permissions>
+    <library/>
+    <watching/>
+    <playback/>
+    <picture/>
+    <web>xray.slokker.cc</web>
+    <web>xray-backup.slokker.cc</web>
+    <web setting="address"/>
+    <web>static.tvmaze.com</web>
+    <web>*.wikidata.org</web>
+    <web>*.wikimedia.org</web>
+    <web>*.wikipedia.org</web>
+  </permissions>
+</addon>

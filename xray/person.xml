@@ -1,0 +1,123 @@
+<window name="person">
+  <defaultcontrol>50</defaultcontrol>
+  <background>
+    <control type="image"><color>FF070707</color></control>
+    <control type="image">
+      <texture>$INFO[Container(50).ListItem.Art(fanart)]</texture>
+      <aspectratio>scale</aspectratio>
+      <blur>60</blur>
+      <fadetime wait="500">600</fadetime>
+    </control>
+    <control type="image"><color>C7070707</color></control>
+  </background>
+  <controls>
+    <control type="image">
+      <left>80</left><top>60</top><width>280</width><height>380</height>
+      <radius>18</radius>
+      <color>FF1C1D22</color>
+      <texture>$INFO[Addon.Info(photo)]</texture>
+      <aspectratio>scale</aspectratio>
+      <fadetime>250</fadetime>
+    </control>
+    <control type="icon">
+      <left>175</left><top>205</top><width>90</width><height>90</height>
+      <icon size="90">user</icon>
+      <color>FF9A9AA3</color>
+      <visible>String.IsEmpty(Addon.Info(photo))</visible>
+    </control>
+    <control type="grouplist">
+      <left>80</left><top>470</top><width>420</width><height>580</height>
+      <orientation>vertical</orientation>
+      <itemgap>14</itemgap>
+      <control type="textbox">
+        <font>top</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <maxlines>2</maxlines>
+        <label>$INFO[Addon.Info(name)]</label>
+      </control>
+      <control type="textbox">
+        <font>text</font>
+        <textcolor>FFFFFFFF</textcolor>
+        <maxlines>2</maxlines>
+        <label>$INFO[Addon.Info(role)]</label>
+        <visible>!String.IsEmpty(Addon.Info(role))</visible>
+      </control>
+      <control type="textbox">
+        <font>text</font>
+        <textcolor>FF9A9AA3</textcolor>
+        <maxlines>3</maxlines>
+        <label>$INFO[Addon.Info(life)]</label>
+        <visible>!String.IsEmpty(Addon.Info(life))</visible>
+      </control>
+      <control type="textbox">
+        <font>text</font>
+        <textcolor>FFB9B9C4</textcolor>
+        <maxlines>11</maxlines>
+        <label>$INFO[Addon.Info(bio)]</label>
+        <visible>!String.IsEmpty(Addon.Info(bio))</visible>
+      </control>
+    </control>
+
+    <control type="panel" id="50">
+      <left>543</left><top>60</top><width>1330</width><height>1020</height>
+      <content>Addon(titles)</content>
+      <padding start="0" end="60"/>
+      <itemgap>0</itemgap>
+      <scrolltime>300</scrolltime>
+      <itemlayout width="265" height="389">
+        <control type="image">
+          <left>8</left><top>8</top><width>249</width><height>373</height>
+          <radius>18</radius>
+          <color>FF121217</color>
+          <texture>$INFO[ListItem.Art(poster)]</texture>
+          <aspectratio>scale</aspectratio>
+          <fadetime>200</fadetime>
+        </control>
+        <control type="textbox">
+          <left>24</left><top>150</top><width>217</width><height>120</height>
+          <align>center</align>
+          <font>text</font>
+          <textcolor>FFB9B9C4</textcolor>
+          <maxlines>3</maxlines>
+          <label>$INFO[ListItem.Title]</label>
+          <visible>String.IsEmpty(ListItem.Art(poster))</visible>
+        </control>
+        <control type="image">
+          <radius>26</radius>
+          <border size="4">FFFFFFFF</border>
+          <visible>ListItem.HasFocus</visible>
+        </control>
+      </itemlayout>
+    </control>
+    <!-- About a real person: the start of their page in Wikipedia. -->
+    <control type="textbox">
+      <left>551</left><top>58</top><width>1200</width><height>900</height>
+      <font>story</font>
+      <textcolor>FFE4E4EA</textcolor>
+      <maxlines>21</maxlines>
+      <label>$INFO[Addon.Info(story)]</label>
+      <visible>!String.IsEmpty(Addon.Info(story))</visible>
+      <animation type="Visible" effect="fade" start="0" end="100" time="250"/>
+    </control>
+    <control type="label">
+      <left>551</left><top>990</top><width>1200</width><height>40</height>
+      <aligny>center</aligny>
+      <font>role</font>
+      <textcolor>FF9A9AA3</textcolor>
+      <label>$INFO[Addon.Info(source)]</label>
+      <visible>!String.IsEmpty(Addon.Info(source))</visible>
+    </control>
+    <control type="spinner">
+      <left>1176</left><top>508</top><width>64</width><height>64</height>
+      <visible>!String.IsEmpty(Addon.Info(reading))</visible>
+    </control>
+    <control type="label">
+      <left>551</left><top>60</top><width>1200</width><height>50</height>
+      <aligny>center</aligny>
+      <font>role</font>
+      <textcolor>FF9A9AA3</textcolor>
+      <label>$INFO[Addon.Info(nothing)]</label>
+      <visible>!String.IsEmpty(Addon.Info(nothing))</visible>
+    </control>
+  </controls>
+</window>
