@@ -27,7 +27,9 @@ With the [RFlix](https://github.com/iamSlokker/RFlix) skin you only have to paus
 Updates arrive by themselves.
 
 > [!NOTE]
-> **It says "This video doesn't give pictures"?** If your videos come through Cloudflare, for example from your own AIOStreams, open your domain there and turn off **HTTP/2 to Origin** (Speed > Settings > Protocol Optimization). With it on, your server can stop answering for about two minutes after the first pause, and X-Ray gets no picture.
+> **It says "I got no picture"?**
+> - Pause again a little later. Sometimes the picture only takes too long.
+> - If your videos come through Cloudflare, for example from your own AIOStreams, open your domain there and turn off **HTTP/2 to Origin** (Speed > Settings > Protocol Optimization). With it on, your server can stop answering for about two minutes after the first pause, and X-Ray gets no picture.
 
 ## Good to know
 

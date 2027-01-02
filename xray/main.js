@@ -16,6 +16,7 @@ const WORDS = {
     address: "First type the address of your X-Ray server into X-Ray's settings.",
     nophotos: "There are no cast photos for this title.",
     nopicture: "This video doesn't give pictures.",
+    help: "I got no picture. Check GitHub for help.",
     nothing: "There's nothing else with them on your server.",
     hint: "Press X-Ray while a video plays.",
     tv: "Cast: TVmaze", film: "Cast: Wikidata, photos: TVmaze", tmdb: "Cast: TMDB, TVmaze",
@@ -35,6 +36,7 @@ const WORDS = {
     address: "Trag zuerst in den X-Ray-Einstellungen die Adresse deines X-Ray-Servers ein.",
     nophotos: "Zu diesem Titel gibt es keine Fotos der Besetzung.",
     nopicture: "Dieses Video liefert keine Bilder.",
+    help: "Ich habe kein Bild bekommen. Hilfe gibt es auf GitHub.",
     nothing: "Auf deinem Server gibt es sonst nichts mit dieser Person.",
     hint: "Drück X-Ray, während ein Video läuft.",
     tv: "Besetzung: TVmaze", film: "Besetzung: Wikidata, Fotos: TVmaze", tmdb: "Besetzung: TMDB, TVmaze",
@@ -54,6 +56,7 @@ const WORDS = {
     address: "Escribe primero la dirección de tu servidor X-Ray en los ajustes de X-Ray.",
     nophotos: "Este título no tiene fotos del reparto.",
     nopicture: "Este vídeo no da imágenes.",
+    help: "No he recibido ninguna imagen. Hay ayuda en GitHub.",
     nothing: "No hay nada más con esta persona en tu servidor.",
     hint: "Pulsa X-Ray mientras se reproduce un vídeo.",
     tv: "Reparto: TVmaze", film: "Reparto: Wikidata, fotos: TVmaze", tmdb: "Reparto: TMDB, TVmaze",
@@ -73,6 +76,7 @@ const WORDS = {
     address: "Indiquez d’abord l’adresse de votre serveur X-Ray dans les réglages de X-Ray.",
     nophotos: "Il n’y a pas de photos des acteurs pour ce titre.",
     nopicture: "Cette vidéo ne donne pas d’images.",
+    help: "Je n’ai pas reçu d’image. De l’aide se trouve sur GitHub.",
     nothing: "Il n’y a rien d’autre avec cette personne sur votre serveur.",
     hint: "Appuyez sur X-Ray pendant une vidéo.",
     tv: "Distribution : TVmaze", film: "Distribution : Wikidata, photos : TVmaze", tmdb: "Distribution : TMDB, TVmaze",
@@ -92,6 +96,7 @@ const WORDS = {
     address: "Inserisci prima l’indirizzo del tuo server X-Ray nelle impostazioni di X-Ray.",
     nophotos: "Questo titolo non ha foto del cast.",
     nopicture: "Questo video non fornisce immagini.",
+    help: "Non ho ricevuto immagini. Trovi aiuto su GitHub.",
     nothing: "Sul tuo server non c’è altro con questa persona.",
     hint: "Premi X-Ray durante un video.",
     tv: "Cast: TVmaze", film: "Cast: Wikidata, foto: TVmaze", tmdb: "Cast: TMDB, TVmaze",
@@ -111,6 +116,7 @@ const WORDS = {
     address: "Primeiro, coloque o endereço do seu servidor X-Ray nas opções do X-Ray.",
     nophotos: "Este título não tem fotos do elenco.",
     nopicture: "Este vídeo não dá imagens.",
+    help: "Não recebi nenhuma imagem. Há ajuda no GitHub.",
     nothing: "Não há mais nada com esta pessoa no seu servidor.",
     hint: "Use X-Ray durante um vídeo.",
     tv: "Elenco: TVmaze", film: "Elenco: Wikidata, fotos: TVmaze", tmdb: "Elenco: TMDB, TVmaze",
@@ -130,6 +136,7 @@ const WORDS = {
     address: "पहले X-Ray की सेटिंग में अपने X-Ray सर्वर का पता लिखें।",
     nophotos: "इस टाइटल के कलाकारों की फ़ोटो नहीं हैं।",
     nopicture: "इस वीडियो से तस्वीर नहीं मिल रही।",
+    help: "मुझे तस्वीर नहीं मिली। मदद के लिए GitHub देखें।",
     nothing: "आपके सर्वर पर इनका और कुछ नहीं है।",
     hint: "वीडियो चलते समय X-Ray दबाएँ।",
     tv: "कलाकार: TVmaze", film: "कलाकार: Wikidata, फ़ोटो: TVmaze", tmdb: "कलाकार: TMDB, TVmaze",
@@ -162,6 +169,7 @@ let step = { longest: 0 };  // how long this video went without a new whole pict
 let over = false;          // the skin shows the cards itself
 let opened = 0;            // when
 let last = null;           // the scene that was open last
+let helped = "";           // the video for which we said where to find help
 let server = "";           // the one that answered last
 let drawnBy = "", missed = 0; // the server that knows this video as an anime, and how often in a row only another one answered
 const casts = new Map();   // the last titles' casts
@@ -1036,9 +1044,9 @@ async function look(inSkin) {
     return;
   }
   castOf(id, true).then(fromList, () => {});
-  let told;
+  let told, blind = true; // until the app has given its picture
   try {
-    told = await within(25000, firstLook(id, early ?? (ahead?.id === id && ahead.at === at ? ahead.shown : picture())));
+    told = await within(25000, firstLook(id, early ?? (ahead?.id === id && ahead.at === at ? ahead.shown : picture()), () => { blind = false; }));
     const { cast, from: source, notice } = await castOf(id), parts = new Map(cast.map(p => [p.name, p]));
     if (turn !== mine) return;
     const { people, faces = people.length, known: photos } = told;
@@ -1057,7 +1065,11 @@ async function look(inSkin) {
     if (turn !== mine) return;
     told = null;
     checked = true;
-    if (!scene.length) app.set("title", /picture/.test(e.message) ? words.nopicture : servers().length ? words.off : words.address); // else the list's people stay
+    if (!scene.length) { // else the list's people stay
+      const none = /has no pictures/.test(e.message); // that is how this video is, nobody can help there
+      app.set("title", none ? words.nopicture : blind ? words.help : servers().length ? words.off : words.address);
+      if (blind && !none) help(id);
+    }
   }
   app.set("busy", told?.late && !anybody() ? "yes" : "");
   draw();
@@ -1068,8 +1080,16 @@ async function look(inSkin) {
   if (told && !told.voices && (told.known !== 0 || told.more)) lookAround(id, at, told.position, mine);
 }
 
-async function firstLook(id, picture) {
+// A skin that shows the cards itself may show nothing at all without any. So it gets a short message, once for each video. The app puts "X-Ray:" in front.
+function help(id) {
+  if (!over || helped === id) return;
+  helped = id;
+  app.toast(words.help);
+}
+
+async function firstLook(id, picture, came) {
   const shown = await picture;
+  came();
   await castOf(id, true);
   const same = spotsAt(id, shown.position, 0.3).find(s => s.homes >= AGREED && !s.names.some(name => isDenied(id, name, s.second))); // this very picture
   if (same && Math.random() >= AGAIN) return { people: same.names.map(name => ({ name, sure: true })), faces: same.names.length, more: false, position: shown.position, shown, agreed: true };

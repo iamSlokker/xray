@@ -1,4 +1,4 @@
-<addon id="xray" name="X-Ray" version="1.4" author="SLOKKER" api="1">
+<addon id="xray" name="X-Ray" version="1.5" author="SLOKKER" api="1">
   <summary>See which actors are on screen: press X-Ray in the player, and an actor for more. Small pictures go to the X-Ray server, which doesn't keep them. True stories also show the real people, from Wikidata.</summary>
   <summary lang="de">Zeigt, welche Schauspieler zu sehen sind: im Player X-Ray drücken, für mehr auf eine Person. Kleine Bilder gehen an den X-Ray-Server, der sie nicht behält. Bei wahren Geschichten zeigt es auch die echten Personen, aus Wikidata.</summary>
   <summary lang="es">Muestra qué actores están en pantalla: pulsa X-Ray en el reproductor, y un actor para saber más. Las imágenes pequeñas van al servidor X-Ray, que no las guarda. En historias reales también muestra a las personas de verdad, de Wikidata.</summary>
